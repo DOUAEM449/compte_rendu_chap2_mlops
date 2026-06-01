@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compte Rendu TP2 - MLOps & DataOps</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: #0056b3;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 1.1em;
+            color: #555;
+            margin: 5px 0;
+        }
+        .section-title {
+            background-color: #0056b3;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 40px;
+            font-size: 1.5em;
+        }
+        .qa-box {
+            background-color: #f8f9fa;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .qa-box strong {
+            display: block;
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f1f3f5;
+            border: 2px dashed #adb5bd;
+            border-radius: 5px;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .image-caption {
+            font-style: italic;
+            color: #6c757d;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Compte Rendu : TP Chapitre 2</h1>
+        <h2>Pipelines agiles, versionnement et orchestration avec dlt, dbt et Dagster</h2>
+        <p><strong>Réalisé par :</strong> DOUAE MOUSSAOUI</p>
+        <p><strong>Filière :</strong> Big Data & Data Science</p>
+        <p><strong>Professeur :</strong> Pr. Mohammed AIT DAOUD</p>
+        <p><strong>Année universitaire :</strong> 2025/2026</p>
+    </header>
+
+    <h2 class="section-title">1. Introduction</h2>
+    <p>L'objectif de ce TP est de transformer un traitement de données artisanal en un pipeline structuré, reproductible et orchestré en utilisant les outils standards de l'approche DataOps. Nous avons mis en place un pipeline complet allant de l'ingestion d'un fichier CSV (avec DuckDB) jusqu'à l'orchestration (Dagster), en passant par la validation, la transformation (dbt) et l'intégration continue (GitHub Actions).</p>
+
+    <h2 class="section-title">2. Architecture du Pipeline</h2>
+    <p>Voici le schéma simplifié du pipeline que nous avons construit durant ce TP :</p>
+    <pre>
+[ Source de données ] 
+      📄 ventes.csv
+            │
+            ▼
+[ 1. Ingestion (Python/Pandas) ]  ───> 🗄️ DuckDB (Table: ventes_raw)
+            │                                     │
+            ▼                                     ▼
+[ 2. Validation (DuckDB/Python) ] <─── (Vérifie la table ventes_raw)
+            │
+            ▼
+[ 3. Transformation (dbt) ] ─────────> 🗄️ DuckDB (Tables: ventes_clean, ventes_resume)
+            │
+            ▼
+[ 4. Tests Qualité (dbt test) ] ─────> (Vérifie not_null sur les colonnes)
+
+========================================================================
+⚙️ Orchestration globale assurée par : DAGSTER
+🛡️ Versionnement et CI assurés par : GIT & GITHUB ACTIONS
+========================================================================
+    </pre>
+
+    <h2 class="section-title">3. Exécution et Captures d'écran</h2>
+
+    <!-- Capture 1 -->
+    <div class="image-container">
+        <p><strong>1. Préparation de l'environnement (Venv & requirements.txt)</strong></p>
+        <!-- Beddel 'images/screenshot1.png' b smiya dyal tsawira li 3ndk -->
+        <img src="images/screenshot1.png" alt="Environnement et dépendances">
+        <img src="images/image1.png" alt="Environnement et dépendances">
+
+        <div class="image-caption">Capture montrant l'activation de l'environnement virtuel et les dépendances installées.</div>
+    </div>
+
+    <!-- Capture 2 -->
+    <div class="image-container">
+        <p><strong>2. Ingestion des données dans DuckDB</strong></p>
+        <img src="images/screenshot2.png" alt="Ingestion des données">
+        <div class="image-caption">Exécution réussie du script ingest.py créant la table ventes_raw.</div>
+    </div>
+
+    <!-- Capture 3 -->
+    <div class="image-container">
+        <p><strong>3. Validation des données</strong></p>
+        <img src="images/screenshot3.png" alt="Validation des données">
+        <div class="image-caption">Exécution de validate.py confirmant le bon format du schéma et l'absence de valeurs nulles.</div>
+    </div>
+
+    <!-- Capture 4 -->
+    <div class="image-container">
+        <p><strong>4. Transformation avec dbt</strong></p>
+        <img src="images/screenshot4.png" alt="Exécution dbt run">
+        <div class="image-caption">Exécution de "dbt run" pour la création des modèles ventes_clean et ventes_resume.</div>
+    </div>
+
+    <!-- Capture 5 -->
+    <div class="image-container">
+        <p><strong>5. Tests de qualité avec dbt test</strong></p>
+        <img src="images/screenshot5.png" alt="Exécution dbt test">
+        <div class="image-caption">Exécution de "dbt test" montrant que toutes les contraintes (not_null) sont respectées.</div>
+    </div>
+
+    <!-- Capture 6 -->
+    <div class="image-container">
+        <p><strong>6. Orchestration avec Dagster (Interface Web)</strong></p>
+        <img src="images/screenshot6.png" alt="DAG Dagster">
+        <div class="image-caption">Interface Dagster affichant le DAG du pipeline et l'ordre d'exécution des étapes.</div>
+    </div>
+
+    <!-- Capture 7 -->
+    <div class="image-container">
+        <p><strong>7. Historique de versionnement (Git)</strong></p>
+        <img src="images/screenshot7.png" alt="Historique Git log">
+        <div class="image-caption">Capture de la commande "git log --oneline" montrant l'évolution du projet étape par étape.</div>
+    </div>
+
+
+    <h2 class="section-title">4. Réponses aux questions</h2>
+
+    <div class="qa-box">
+        <strong>1. En quoi ce pipeline est-il plus structuré qu’un notebook unique ?</strong>
+        <p>Contrairement à un notebook Jupyter (qui est monolithique et s'exécute manuellement), ce pipeline est <strong>modulaire</strong> (chaque script a une seule responsabilité), <strong>testable</strong>, <strong>orchestré</strong> (l'ordre est garanti par Dagster) et <strong>reproductible</strong> (grâce à venv et requirements.txt).</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>2. Quel est le rôle de Git dans ce projet ?</strong>
+        <p>Git permet de <strong>versionner le code source</strong>. Il offre la traçabilité (qui a fait quoi et quand), permet de garder un historique propre et sert de déclencheur pour l'automatisation (CI) via GitHub Actions.</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>3. Quel est le rôle de requirements.txt ?</strong>
+        <p>Il assure la <strong>reproductibilité technique</strong>. Il sauvegarde les dépendances Python et leurs versions exactes, permettant de recréer le même environnement sur une autre machine et d'éviter les problèmes d'incompatibilité.</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>4. Pourquoi ajouter une étape validate.py ?</strong>
+        <p>Pour appliquer le principe de <strong>"Fail Fast"</strong> et contrôler la qualité des données entrantes. Cela vérifie le schéma et les valeurs nulles avant de faire des calculs coûteux, évitant la propagation de données corrompues dans le reste du pipeline.</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>5. Quel est le rôle de dbt test ?</strong>
+        <p>Il permet d'ajouter des <strong>contrôles automatiques de qualité</strong> directement sur les modèles de données transformés (comme vérifier qu'une colonne n'est pas nulle ou qu'une clé est unique). C'est l'équivalent des tests unitaires pour les données.</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>6. Qu’apporte Dagster par rapport à une exécution manuelle ?</strong>
+        <p>Dagster apporte l'<strong>orchestration</strong>. Il définit l'ordre d'exécution sous forme de graphe (DAG), gère les dépendances automatiquement, et fournit une interface visuelle pour superviser les exécutions et gérer les erreurs.</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>7. Qu’apporte la CI ?</strong>
+        <p>La Continuous Integration (CI) avec GitHub Actions permet d'<strong>automatiser les vérifications</strong> (installation des dépendances, vérification syntaxique) à chaque fois qu'un changement est poussé sur Git, garantissant ainsi que le code reste toujours fonctionnel.</p>
+    </div>
+
+    <div class="qa-box">
+        <strong>8. Que manque-t-il encore pour un pipeline pleinement industrialisé ?</strong>
+        <p>Pour une industrialisation complète, il manque : le versionnement des données (ex: DVC), une base de données cloud (ex: Snowflake) au lieu de DuckDB local, la conteneurisation avec Docker, le déploiement continu (CD), et un système d'observabilité en production avec des alertes.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
